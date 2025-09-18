@@ -65,9 +65,18 @@ int main(int argc, char *argv[])
 	}
 	printf("  Try to get CEC Version !\n");
 	hdmi_cec_send_message(0, 0x9F, 0,NULL);
-	sleep(5);
-	printf("---------------->  Power off TV  <-------------------------\n");
-	hdmi_cec_send_message(0, 0x36, 0,NULL);
+	sleep(2);
+
+	printf("---------------->  Ping TV (polling)  <-------------------------\n");
+	hdmi_cec_send_message(0, 0x00, 0,NULL); /* Polling message to detect TV */
+	sleep(1);
+
+	printf("---------------->  Send Standby to TV  <-------------------------\n");
+	hdmi_cec_send_message(0, 0x36, 0,NULL); /* Standby command */
+	sleep(2);
+
+	printf("---------------->  Try Give Power Status  <-------------------------\n");
+	hdmi_cec_send_message(0, 0x8F, 0,NULL); /* Give Power Status */
 	sleep(1);
 	hdmi_cec_close(Playback_Device);
 	hdmi_cec_deinit();
